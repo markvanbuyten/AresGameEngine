@@ -1,38 +1,32 @@
 #pragma once
 #include <iostream>
 #include <memory>
+#include "Window.h"
 
 namespace Ares {
 	//Interface which every future game will implement
 	class Application {
 	public:
-		Application() = default;
-		virtual ~Application() = default;
+		Application();
+		virtual ~Application();
+
+		// The core game loop
+		void Run();
+		void Close() { m_Running = false; }
 
 		//Livecicle of the game
 		virtual void OnStart() {}
 		virtual void OnUpdate(float deltaTime){}
 		virtual void OnShutdown(){}
 
-		void Run() {
-			OnStart();
-			std::cout << "Ares Egine: Game Loop started..." << std::endl;
-
-			//Here later the Win32/Linux Message loop will come
-			m_Running = true;
-			while (m_Running) {
-				//for the moment just a simple stop-condition to test
-				OnUpdate(0.016f); //Dummy 60fps delta
-				m_Running = false;
-			}
-
-			OnShutdown();
-		}
+		// Helper to stop the engine from within the game
+		//void Close() { m_Running = false; }
 
 	protected:
-		bool m_Running = false;
+		std::unique_ptr<Window> m_Window;
+		bool m_Running = true;
 	};
 
 	//This the game will have to define to start
-	std::unique_ptr<Application> CreateApplication();
+	Application* CreateApplication();
 }
