@@ -1,0 +1,56 @@
+# --- Visual Studio Specifiek ---
+.vs/
+*.user
+*.userosscache
+*.sln.docstates
+*.suo
+*.VC.db
+*.VC.opendb
+
+# --- Build Outputs (Windows/MSVC) ---
+Debug/
+Release/
+x64/
+x86/
+[Aa]rm/
+[Aa]rm64/
+*.exe
+*.pdb
+*.ilk
+*.lib
+*.dll
+*.exp
+*.obj
+*.tlog
+*.lastbuildstate
+*.recipe
+*.iobj
+*.ipdb
+
+# --- Build Outputs (Linux/CMake) ---
+build/
+bin/
+lib/
+out/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+*.a
+*.so
+*.out
+
+# --- Tijdelijke bestanden & Logs ---
+*.log
+*.tmp
+*.cache
+*.opendb
+.DS_Store (Mac)
+
+# --- Externe Libraries (Optioneel) ---
+# We negeren de hele ThirdParty map niet, maar wel de build-bestanden erin
+ThirdParty/bin/
+ThirdParty/lib/
+
+# --- Vulkanspecifiek (als je lokaal de SDK hebt) ---
+*.spv (gecompileerde shaders - optioneel, sommige mensen tracken deze wel)

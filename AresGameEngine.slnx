@@ -1,0 +1,8 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="AresGameEngine/AresGameEngine.vcxproj" Id="20f773a3-62fd-4b9b-b114-233d6c574761" />
+  <Project Path="ThroughTheAges/ThroughTheAges.vcxproj" Id="dfd45ed7-f919-426d-a4f0-ecbe9831959c" />
+</Solution>
